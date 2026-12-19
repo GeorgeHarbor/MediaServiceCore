@@ -234,7 +234,7 @@ public class VideoInfo {
     }
 
     public boolean isUnplayable() {
-        return isUnknownRestricted() || isVisibilityRestricted() || isAgeRestricted() || isPostLiveSabrOnly() || isAdaptiveFormatsBroken();
+        return isUnknownRestricted() || isVisibilityRestricted() || isAgeRestricted() || isPostLiveSabrOnly();
     }
 
     /**
@@ -330,7 +330,7 @@ public class VideoInfo {
     }
 
     public boolean containsAdaptiveVideoInfo() {
-        if (getAdaptiveFormats() == null || isPostLiveSabrOnly() || isAdaptiveFormatsBroken()) {
+        if (getAdaptiveFormats() == null || isPostLiveSabrOnly()) {
             return false;
         }
 
@@ -383,13 +383,6 @@ public class VideoInfo {
 
     public String getPlayabilityReason() {
         return Helpers.toString(ServiceHelper.createInfo(mPlayabilityReason, mPlayabilityDescription));
-    }
-
-    /**
-     * E.g. OK, LOGIN_REQUIRED or UNPLAYABLE. Why, as the user is shown it, is {@link #getPlayabilityReason()}.
-     */
-    public String getPlayabilityStatusName() {
-        return mPlayabilityStatus;
     }
 
     public String getStoryboardSpec() {
